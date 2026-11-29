@@ -1,8 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
+import { useSound } from 'react-sounds';
 import heroInvitation from './assests/bg1.png';
 import eventFlower from './assests/f1.jpg';
-import cherryBlossom from './assests/f3.jpg';
+import cherryBlossom from './assests/f2.jpg';
+import backgroundMusic from './assests/a1.mp3';
 import {
   BookOpen,
   CalendarDays,
@@ -16,6 +18,8 @@ import {
   X,
   Menu,
   Flower2,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
 
 const WEDDING_DATE = new Date('2026-12-10T11:30:00+05:30');
@@ -88,15 +92,102 @@ const cards = [
 function App() {
   const [showRSVP, setShowRSVP] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [musicPlaying, setMusicPlaying] = useState(false);
+  const [musicNeedsInteraction, setMusicNeedsInteraction] = useState(false);
+  const [musicUnavailable, setMusicUnavailable] = useState(false);
+  const backgroundMusicRef = useRef(null);
   const countdown = useCountdown();
+  const { play: playFlipSound } = useSound('ui/copy');
+  const { play: playPopupSound } = useSound('notification/popup');
 
-  const navItems = [['Our Story', '#story'], ['Details', '#details'], ['RSVP', '#rsvp'], ['Schedule', '#schedule'], ['Gallery', '#gallery']];
+  const navItems = [['Our Story', '#story'], ['Details', '#details'], ['Reception', '#reception'], ['RSVP', '#rsvp'], ['Schedule', '#schedule'], ['Gallery', '#gallery']];
   const scrollTo = (id) => {
     setMenuOpen(false);
     document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' });
   };
+  const handleCardFocus = (event) => {
+    if (event.target === event.currentTarget) playFlipSound();
+  };
+  const handleCardBlur = (event) => {
+    if (!event.currentTarget.contains(event.relatedTarget)) playFlipSound();
+  };
+  const openRSVP = () => {
+    playPopupSound();
+    setShowRSVP(true);
+    setMenuOpen(false);
+  };
+  const handleMusicPlaybackError = (error) => {
+    if (error instanceof DOMException && error.name === 'NotAllowedError') {
+      setMusicNeedsInteraction(true);
+      return;
+    }
+    console.error('Unable to play the background music.', error);
+    setMusicUnavailable(true);
+  };
+  const toggleBackgroundMusic = () => {
+    const audio = backgroundMusicRef.current;
+    if (!audio) return;
+
+    if (!audio.paused) {
+      audio.pause();
+      setMusicPlaying(false);
+      return;
+    }
+
+    audio.play()
+      .then(() => {
+        setMusicPlaying(true);
+        setMusicNeedsInteraction(false);
+        setMusicUnavailable(false);
+      })
+      .catch(handleMusicPlaybackError);
+  };
+
+  useEffect(() => {
+    const audio = backgroundMusicRef.current;
+    if (!audio) return;
+
+    let cancelled = false;
+    audio.volume = 0.35;
+    audio.play()
+      .then(() => {
+        if (!cancelled) {
+          setMusicPlaying(true);
+          setMusicNeedsInteraction(false);
+        }
+      })
+      .catch((error) => {
+        if (!cancelled) handleMusicPlaybackError(error);
+      });
+
+    return () => {
+      cancelled = true;
+      audio.pause();
+    };
+  }, []);
 
   return <main>
+    <audio
+      ref={backgroundMusicRef}
+      src={backgroundMusic}
+      loop
+      preload="auto"
+      onError={(event) => {
+        setMusicUnavailable(true);
+        console.error('Unable to load the background music.', event.currentTarget.error);
+      }}
+    />
+    <button
+      className="music-toggle"
+      type="button"
+      onClick={toggleBackgroundMusic}
+      aria-label={musicPlaying ? 'Pause background music' : 'Play background music'}
+      aria-pressed={musicPlaying}
+      title={musicUnavailable ? 'Music unavailable' : musicNeedsInteraction ? 'Tap to play music' : undefined}
+    >
+      {musicPlaying ? <Volume2 size={17} /> : <VolumeX size={17} />}
+      <span>{musicPlaying ? 'Music on' : musicUnavailable ? 'Music unavailable' : musicNeedsInteraction ? 'Tap to play music' : 'Play music'}</span>
+    </button>
     <header className="wedding-header">
       <button
         className="mobile-menu"
@@ -145,8 +236,7 @@ function App() {
               key={label}
               onClick={() => {
                 if (target === '#rsvp') {
-                  setShowRSVP(true);
-                  setMenuOpen(false);
+                  openRSVP();
                 } else {
                   scrollTo(target);
                 }
@@ -180,14 +270,14 @@ function App() {
       <div className="couple-summary">
         <p className="script-name">Afebina &amp; Ameer</p>
         <p>10 December 2026 <span>•</span> 1 Rajab, 1448 AH</p>
-        <button className="gold-button" onClick={() => setShowRSVP(true)}>RSVP NOW <ArrowRight size={14} /></button>
+        <button className="gold-button" onClick={openRSVP}>RSVP NOW <ArrowRight size={14} /></button>
       </div>
 
     </section>
 
     <section className="cards-section" id="gallery">
       <div className="info-cards">
-        {cards.map(({ icon: Icon, title, description, target, image }) => <button className="info-card" key={title} onClick={() => target === '#rsvp' ? setShowRSVP(true) : scrollTo(target)}>
+        {cards.map(({ icon: Icon, title, description, target, image }) => <button className="info-card" key={title} onClick={() => target === '#rsvp' ? openRSVP() : scrollTo(target)}>
           <img src={image} alt="" loading="lazy" />
           <span className="card-icon"><Icon size={21} /></span>
           <div className="card-copy"><h3>{title}</h3><p>{description}</p><span className="card-arrow">⟶</span></div>
@@ -200,41 +290,120 @@ function App() {
       <div className="family-columns">
         <div><h3>BRIDE'S FAMILY</h3><p>Mr. Nivas M.S &amp; Mrs. Hairuniza Beegam S</p><p className="address">Ruby Nivas, Nedumparambu Junction,<br />Pathanapuram</p><p className="family-small">Granddaughter of</p><p>P. Muhammed Hussain Sahib<br />&amp; Mrs. (Late) Subaida Beegam</p></div>
         <div className="family-divider">❧</div>
-        <div><h3>GROOM'S FAMILY</h3><p>Mr. Muhammed Anzar &amp; Mrs. Saliha</p><p className="address">Madheena House, Narackal,<br />Perinad P.O., Kollam</p><p className="family-small">Karuva Stores</p><p>Hafiz Muhamed Ameer</p></div>
+        <div><h3>GROOM'S FAMILY</h3><p>Mr. Muhammed Anzar &amp; Mrs. Saliha</p><p className="address">Madheena House, Njarackal,
+          <br />Perinad P.O., Kollam</p><p>Karuva Stores</p>
+          <p>Hafiz Muhamed Ameer</p></div>
       </div>
     </section>
 
-    <section style={{ border: 'none' }} className="event-details" id="schedule">
-      <div className="event-layout">
-        <img className="event-flower" src={eventFlower} alt="Ivory and gold floral arrangement" />
-        <div className="event-copy">
-          <p className="eyebrow">SAVE THE DATE</p>
-          <h2>Thursday <span>10</span> December 2026</h2>
-          <p className="hijri-date">1 Rajab, 1448 AH</p>
-          <div className="details-rule" />
-          <h3>THE NIKAH</h3>
-          <p className="event-time">11:30 AM – 12:00 PM</p>
-          <h3 id="venue">VARSHA CONVENTION CENTRE</h3>
-          <p className="venue-name">Punalur, Kerala</p>
-          <a className="gold-button map-button" href="https://www.google.com/maps/search/?api=1&query=Varsha+Convention+Centre+Punalur" target="_blank" rel="noreferrer">VIEW LOCATION <MapPin size={15} /></a>
+    <section className="wedding-events-section" id="schedule">
+      <div className="events-heading">
+        <p className="eyebrow">SAVE THE DATE</p>
+        <h2>Join Us in Celebration</h2>
+        <p className="events-subtitle">Two special moments, one beautiful day.</p>
+        <div className="details-rule" />
+        <p className="events-date">Thursday, 10 December 2026 · 1 Rajab, 1448 AH</p>
+      </div>
+
+
+      <section className="wedding-events">
+        <div className="flip-card" tabIndex={0} onMouseEnter={() => playFlipSound()} onMouseLeave={() => playFlipSound()} onFocus={handleCardFocus} onBlur={handleCardBlur}>
+          <div className="flip-card-inner">
+
+            {/* NIKAH FRONT */}
+            <div className="flip-card-front">
+              <img src={eventFlower} alt="Nikah invitation" />
+
+              <div className="card-overlay">
+                <span>01 · THE BEGINNING OF FOREVER</span>
+                <h1>The Nikah</h1>
+                <p>10 DECEMBER 2026</p>
+                <small>HOVER TO DISCOVER</small>
+              </div>
+            </div>
+
+            {/* NIKAH BACK */}
+            <div className="flip-card-back">
+              <span className="eyebrow">THE BEGINNING OF FOREVER</span>
+              <h1>The Nikah</h1>
+              <div className="gold-line"></div>
+
+              <p>📅 Thursday, 10 December 2026</p>
+              <p>◷ 11:30 AM – 12:00 PM</p>
+              <p>
+                📍 Varsha Convention Centre,
+                <br />
+                Punalur, Kerala
+              </p>
+
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Varsha+Convention+Centre+Punalur"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="location-button"
+              >
+                VIEW NIKAH LOCATION ↗
+              </a>
+
+              <small>A BEAUTIFUL BEGINNING</small>
+            </div>
+
+          </div>
         </div>
-      </div>
+
+        <div id="reception" className="flip-card" tabIndex={0} onMouseEnter={() => playFlipSound()} onMouseLeave={() => playFlipSound()} onFocus={handleCardFocus} onBlur={handleCardBlur}>
+          <div className="flip-card-inner">
+
+            {/* RECEPTION FRONT */}
+            <div className="flip-card-front">
+              <img src={cherryBlossom} alt="Reception invitation" />
+
+              <div className="card-overlay">
+                <span>02 · LET THE CELEBRATION BEGIN</span>
+                <h1>The Reception</h1>
+                <p>10 DECEMBER 2026</p>
+                <small>HOVER TO DISCOVER</small>
+              </div>
+            </div>
+
+            {/* RECEPTION BACK */}
+            <div className="flip-card-back">
+              <span className="eyebrow">LET THE CELEBRATION BEGIN</span>
+              <h1>The Reception</h1>
+              <div className="gold-line"></div>
+
+              <p>📅 Thursday, 10 December 2026</p>
+              <p>◷ Evening · After 6:30 PM</p>
+              <p>
+                📍 Mango Lantern,
+                <br />
+                Anchalummood, Kollam,
+                <br />
+                Kerala 691601
+              </p>
+
+              <a
+                href="https://www.google.com/maps/dir/?api=1&destination=8.9358174,76.5980855"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="location-button"
+              >
+                VIEW RECEPTION LOCATION ↗
+              </a>
+
+              <small>CELEBRATING TOGETHER</small>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
     </section>
 
-    {/* <section className="closing-section" id="rsvp">
-      <FloralCorner className="closing-floral-left"/>
-      <FloralCorner className="closing-floral-right"/>
-      <p className="script-quote">“Your presence and duas are our greatest blessings.”</p>
-      <p className="sharing">SHARING HAPPINESS</p>
-      <p>Alfasna, Alfara, Friends and Relatives</p>
-      <p className="supporters">Niza Medicals, Pathanapuram &amp; NMR Super Market, Edamon</p>
-      <button className="gold-button" onClick={() => setShowRSVP(true)}>KINDLY RSVP <Heart size={15}/></button>
-    </section>
-
-    <footer><span>A <i>♥</i> A</span><p>Made with love and duas · 10 December 2026</p><button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>BACK TO TOP ↑</button></footer>
-    {showRSVP && <RSVPModal onClose={() => setShowRSVP(false)}/>} */}
     {showRSVP && <RSVPModal onClose={() => setShowRSVP(false)} />}
   </main>;
 }
 
 export default App;
+
+

@@ -86,6 +86,38 @@ button:focus-visible, a:focus-visible { outline: 2px solid #92754e; outline-offs
 .event-time, .venue-name { font-size: 17px; margin: 4px 0; }
 .map-button { margin-top: 17px; }
 .details-floral { left: -80px; bottom: -60px; transform: scale(1.3); opacity: .45; }
+.wedding-events-section { padding: 90px 7%; background: #faf8f3; color: #393127; }
+.events-heading { max-width: 700px; margin: 0 auto 55px; text-align: center; }
+.events-heading h2 { margin: 12px 0; font-family: Georgia, serif; font-size: clamp(30px, 4vw, 46px); font-weight: 400; }
+.events-subtitle { color: #817563; font-size: 15px; }
+.events-heading .details-rule { width: 65px; margin: 22px auto; }
+.events-date { font-size: 13px; letter-spacing: 1px; color: #817563; }
+.wedding-events-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; max-width: 1250px; margin: 45px auto; perspective: 1600px; }
+.flip-card { position: relative; height: 560px; min-width: 0; perspective: 1100px; outline: none; filter: drop-shadow(0 12px 15px rgba(68, 49, 27, .05)); transition: filter .6s ease; }
+.flip-card:hover { filter: drop-shadow(0 20px 22px rgba(68, 49, 27, .12)); z-index: 2; }
+.flip-card-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; -webkit-transform-style: preserve-3d; transition: transform 1.8s cubic-bezier(.22, .61, .36, 1); }
+.flip-card:hover .flip-card-inner, .flip-card:focus .flip-card-inner, .flip-card:focus-within .flip-card-inner { transform: rotateY(180deg); }
+.flip-card-front, .flip-card-back { position: absolute; inset: 0; width: 100%; height: 100%; box-sizing: border-box; overflow: hidden; border: 1px solid rgba(184, 148, 93, .45); border-radius: 3px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-card-front { background-size: cover; background-position: center; background-repeat: no-repeat; background-color: #eee4d4; transform: rotateY(0deg); box-shadow: 0 18px 45px rgba(55, 43, 27, .12); transition: box-shadow .5s ease; }
+.flip-card:hover .flip-card-front { box-shadow: 0 28px 60px rgba(55, 43, 27, .2); }
+.flip-front-overlay { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; padding: 35px; box-sizing: border-box; background: linear-gradient(to bottom, rgba(31, 24, 17, .04) 15%, rgba(31, 24, 17, .08) 40%, rgba(31, 24, 17, .78) 100%); }
+.flip-number { position: absolute; top: 25px; right: 27px; font-family: Georgia, serif; font-size: 38px; color: #f2dfbd; text-shadow: 0 2px 12px rgba(0, 0, 0, .2); }
+.flip-front-title { width: 100%; text-align: center; color: #fffaf0; }
+.flip-front-title > span { display: block; font-size: 10px; letter-spacing: 3px; line-height: 1.8; margin-bottom: 12px; }
+.flip-front-title h3 { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-weight: 400; font-size: clamp(35px, 3.5vw, 49px); line-height: 1.2; color: #fffaf0; }
+.flip-gold-line { width: 55px; height: 1px; background: #dfc18c; margin: 22px auto; }
+.flip-front-title p { font-size: 11px; letter-spacing: 2px; margin-bottom: 30px; }
+.flip-front-title small { display: inline-block; font-size: 9px; letter-spacing: 2px; color: #f1dfc1; border-top: 1px solid rgba(242, 223, 189, .5); padding-top: 13px; }
+.flip-card-back { transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 38px 36px; background: #fffdf8; color: #45392a; box-shadow: inset 0 0 0 5px rgba(184, 148, 93, .06); }
+.flip-back-number { position: absolute; top: 22px; right: 27px; font-family: Georgia, serif; font-size: 35px; color: #dfcfb2; }
+.flip-card-back .eyebrow { max-width: calc(100% - 45px); font-size: 9px; line-height: 1.8; letter-spacing: 2px; color: #a4875b; }
+.flip-card-back h3 { margin: 7px 0 12px; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(30px, 3vw, 39px); font-weight: 400; color: #a27d45; }
+.flip-details-divider { width: 50px; height: 1px; background: #c4a16a; margin: 10px 0 19px; }
+.flip-detail-row { display: flex; align-items: flex-start; gap: 13px; width: 100%; margin: 11px 0; font-size: 13px; line-height: 1.8; color: #655746; }
+.flip-detail-row svg { flex-shrink: 0; width: 18px; margin-top: 3px; color: #bd9557; }
+.flip-clock { flex-shrink: 0; width: 18px; font-size: 21px; line-height: 1.3; color: #bd9557; }
+.flip-map-button { display: inline-flex; justify-content: center; align-items: center; gap: 8px; max-width: 100%; box-sizing: border-box; margin-top: 20px; padding: 15px 18px; text-align: center; text-decoration: none; font-size: 10px; letter-spacing: .7px; }
+.flip-footer { margin: 24px 0 0; font-family: Georgia, serif; font-size: 9px; letter-spacing: 2px; color: #b59a70; }
 .closing-section { position: relative; overflow: hidden; text-align: center; padding: 30px 20px 38px; background: var(--paper); }
 .script-quote { position: relative; z-index: 1; font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(17px,2.5vw,22px); max-width: 620px; margin: 0 auto 17px; }
 .sharing { font-size: 12px; letter-spacing: 2px; margin: 0 0 7px; }
@@ -108,6 +140,7 @@ footer p { margin: 0; text-align: center; } footer button { font-size: 11px; }
 .rsvp-modal form .gold-button { margin-top: 5px; }
 .modal-heart { color: #a9906b; }
 @media (max-width: 760px) {
+  .wedding-events-section { padding: 65px 6%; }
   .site-header { position: absolute; top: 0; left: 0; right: 0; height: auto; justify-content: flex-start; padding: 10px 18px; background: transparent; z-index: 6; }
   .mobile-menu { display: block; border: 0; background: transparent; padding: 7px; }
   .site-header nav { display: none; position: absolute; top: 100%; left: 0; right: 0; padding: 20px; background: rgba(255,255,255,.96); flex-direction: column; gap: 18px; box-shadow: 0 10px 20px #57432b12; }
@@ -352,5 +385,253 @@ footer p { margin: 0; text-align: center; } footer button { font-size: 11px; }
   .wedding-nav.nav-open .nav-group button {
     padding: 13px;
     font-size: 17px;
+  }
+}
+
+@media (max-width: 900px) {
+  .wedding-events-grid { gap: 22px; }
+  .flip-card { height: 530px; }
+  .flip-card-back { padding: 30px 23px; }
+  .flip-detail-row { font-size: 12px; gap: 9px; }
+  .flip-map-button { padding: 13px 12px; font-size: 9px; }
+}
+
+@media (max-width: 768px) {
+  .wedding-events-grid { grid-template-columns: minmax(0, 1fr); max-width: 520px; gap: 28px; }
+}
+
+@media (max-width: 650px) {
+  .flip-card { height: 510px; }
+  .flip-card-back { padding: 34px 28px; }
+  .flip-card-back h3 { font-size: 35px; }
+  .flip-detail-row { font-size: 13px; }
+  .flip-map-button { font-size: 10px; padding: 14px 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-card-inner { transition: none; }
+}
+
+
+
+
+
+
+/* ddd.................................... */
+/* Card container */
+.flip-card {
+  background-color: transparent;
+  width: 300px;
+  height: 420px;
+  perspective: 1200px;
+  cursor: pointer;
+}
+
+/* Inner container */
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 1.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+/* Flip animation */
+.flip-card:hover .flip-card-inner,
+.flip-card:focus-within .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+/* Front and back sides */
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* Front side */
+.flip-card-front {
+  background-color: #f5eee2;
+  color: #333;
+}
+
+/* Front image */
+.flip-card-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Overlay on front image */
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  color: #fff;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.15),
+    rgba(0, 0, 0, 0.65)
+  );
+}
+
+/* Front typography */
+.card-overlay span {
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.card-overlay h1 {
+  font-family: Georgia, serif;
+  font-size: 32px;
+  margin: 0;
+}
+
+.card-overlay p {
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.card-overlay small {
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 20px;
+}
+
+/* Back side */
+.flip-card-back {
+  background: linear-gradient(145deg, #fffaf1, #eee0c8);
+  color: #4b3825;
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+  border: 1px solid #c6a76b;
+}
+
+/* Back typography */
+.flip-card-back .eyebrow {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #9a7945;
+}
+
+.flip-card-back h1 {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  margin: 14px 0;
+}
+
+.gold-line {
+  width: 60px;
+  height: 2px;
+  background: #c6a76b;
+  margin: 8px 0 18px;
+}
+
+.flip-card-back p {
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 7px 0;
+}
+
+/* Location button */
+.location-button {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 12px 16px;
+  background: #b89a5b;
+  color: white;
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 1px;
+  border-radius: 3px;
+  transition: background 0.3s ease;
+}
+
+.location-button:hover {
+  background: #8d6d35;
+}
+
+/* Back footer */
+.flip-card-back small {
+  margin-top: 18px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #9a7945;
+}
+
+/* Mobile responsive */
+@media (max-width: 480px) {
+  .flip-card {
+    width: 100%;
+    max-width: 320px;
+    height: 420px;
+  }
+}
+
+.wedding-events {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  width: min(100%, 760px);
+  margin: 45px auto;
+}
+
+.wedding-events > .flip-card {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 650px) {
+  .wedding-events {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 420px;
+    gap: 24px;
+  }
+}
+
+.music-toggle {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 200;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid #d8cbb9;
+  border-radius: 24px;
+  background: #fbf8f2;
+  color: #5d4c3b;
+  box-shadow: 0 4px 14px rgba(68, 49, 27, .12);
+  font-size: 12px;
+}
+
+.music-toggle:hover {
+  background: #eee5da;
+}
+
+@media (max-width: 600px) {
+  .music-toggle {
+    right: 12px;
+    bottom: 12px;
+    padding: 9px 12px;
   }
 }

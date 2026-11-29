@@ -170,6 +170,7 @@ function App() {
     <audio
       ref={backgroundMusicRef}
       src={backgroundMusic}
+      autoPlay
       loop
       preload="auto"
       onError={(event) => {

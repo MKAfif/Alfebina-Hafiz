@@ -254,12 +254,12 @@ function App() {
       <img className="hero-invitation" src={heroInvitation} alt="Elegant ivory and gold wedding invitation artwork" />
     </section>
 
-    <section className="feature-strip" aria-label="Invitation features">
-      <div><span className="feature-icon"><Pencil /></span><p><b>ELEGANT INVITATION</b><small>Thoughtfully made<br />for our special day</small></p></div>
-      <div><span className="feature-icon"><MonitorSmartphone /></span><p><b>MOBILE + DESKTOP</b><small>Looks beautiful on<br />every device</small></p></div>
-      <div><span className="feature-icon"><Heart /></span><p><b>SHARE THE JOY</b><small>Celebrate this day<br />with our families</small></p></div>
-      <div><span className="feature-icon"><CloudDownload /></span><p><b>ALL THE DETAILS</b><small>Event, venue and<br />Nikah information</small></p></div>
-    </section>
+      {/* <section className="feature-strip" aria-label="Invitation features">
+        <div><span className="feature-icon"><Pencil /></span><p><b>ELEGANT INVITATION</b><small>Thoughtfully made<br />for our special day</small></p></div>
+        <div><span className="feature-icon"><MonitorSmartphone /></span><p><b>MOBILE + DESKTOP</b><small>Looks beautiful on<br />every device</small></p></div>
+        <div><span className="feature-icon"><Heart /></span><p><b>SHARE THE JOY</b><small>Celebrate this day<br />with our families</small></p></div>
+        <div><span className="feature-icon"><CloudDownload /></span><p><b>ALL THE DETAILS</b><small>Event, venue and<br />Nikah information</small></p></div>
+      </section> */}
 
     <section className="countdown-section" id="details">
       <div className="countdown-block">

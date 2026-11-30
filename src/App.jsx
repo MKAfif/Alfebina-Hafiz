@@ -269,7 +269,7 @@ function App() {
         </div>
       </div>
       <div className="couple-summary">
-        <p className="script-name">Afebina &amp; Ameer</p>
+        <p className="script-name">Alfebina &amp; Ameer</p>
         <p>10 December 2026 <span>•</span> 1 Rajab, 1448 AH</p>
         <button className="gold-button" onClick={openRSVP}>RSVP NOW <ArrowRight size={14} /></button>
       </div>
@@ -289,7 +289,15 @@ function App() {
     <section className="families-section" id="families">
       <p className="eyebrow">WITH THE BLESSINGS OF OUR FAMILIES</p>
       <div className="family-columns">
-        <div><h3>BRIDE'S FAMILY</h3><p>Mr. Nivas M.S &amp; Mrs. Hairuniza Beegam S</p><p className="address">Ruby Nivas, Nedumparambu Junction,<br />Pathanapuram</p><p className="family-small">Granddaughter of</p><p>P. Muhammed Hussain Sahib<br />&amp; Mrs. (Late) Subaida Beegam</p></div>
+        <div><h3>BRIDE'S FAMILY</h3>
+          <p>Mr. Nivas M.S &amp; Mrs. Hairuniza Beegam S</p>
+          <p className="address">Ruby Nivas, Nedumparambu Junction,
+            <br />Pathanapuram</p>
+          <p className="family-small">Granddaughter of</p>
+          <p> P. Muhammed Hussain Sahib<br />&amp; Mrs. (Late) Subaida Beegam</p>
+           <p>Mr. M. Shahul Hameed Rawther<br />&amp;Mrs. Aysha Beevi N</p>
+
+        </div>
         <div className="family-divider">❧</div>
         <div><h3>GROOM'S FAMILY</h3><p>Mr. Muhammed Anzar &amp; Mrs. Saliha</p><p className="address">Madheena House, Njarackal,
           <br />Perinad P.O., Kollam</p><p>Karuva Stores</p>

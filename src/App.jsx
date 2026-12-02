@@ -53,34 +53,34 @@ function FloralCorner({ className = '' }) {
   </div>;
 }
 
-function RSVPModal({ onClose }) {
-  const [submitted, setSubmitted] = useState(false);
-  const [form, setForm] = useState({ name: '', attendance: 'Joyfully accepts', guests: '1', message: '' });
-  const update = (e) => setForm({ ...form, [e.target.name]: e.target.value });
-  const submit = (e) => {
-    e.preventDefault();
-    const text = `Wedding RSVP%0AName: ${encodeURIComponent(form.name)}%0AAttendance: ${encodeURIComponent(form.attendance)}%0AGuests: ${form.guests}%0AMessage: ${encodeURIComponent(form.message)}`;
-    // Replace this number with the RSVP contact number before publishing.
-    window.open(`https://wa.me/919447503279?text=${text}`, '_blank', 'noopener,noreferrer');
-    setSubmitted(true);
-  };
-  return <div className="modal-backdrop" onClick={onClose}>
-    <motion.div className="rsvp-modal" initial={{ opacity: 0, y: 18, scale: .98 }} animate={{ opacity: 1, y: 0, scale: 1 }}
-      onClick={(e) => e.stopPropagation()}>
-      <button className="modal-close" onClick={onClose} aria-label="Close RSVP"><X size={19} /></button>
-      {submitted ? <><Heart className="modal-heart" /><h2>Thank you!</h2><p>Your RSVP message has been prepared in WhatsApp.</p><button className="gold-button" onClick={onClose}>Close</button></> :
-        <><p className="eyebrow">WE WOULD LOVE TO HEAR FROM YOU</p><h2>Kindly RSVP</h2>
-          <form onSubmit={submit}>
-            <label>Your name<input name="name" value={form.name} onChange={update} required placeholder="Full name" /></label>
-            <label>Response<select name="attendance" value={form.attendance} onChange={update}><option>Joyfully accepts</option><option>Regretfully declines</option></select></label>
-            <label>Number of guests<select name="guests" value={form.guests} onChange={update}><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></label>
-            <label>Message (optional)<textarea name="message" value={form.message} onChange={update} rows="3" placeholder="Send your wishes..." /></label>
-            <button className="gold-button" type="submit">Send RSVP <ArrowRight size={15} /></button>
-          </form>
-        </>}
-    </motion.div>
-  </div>;
-}
+// function RSVPModal({ onClose }) {
+//   const [submitted, setSubmitted] = useState(false);
+//   const [form, setForm] = useState({ name: '', attendance: 'Joyfully accepts', guests: '1', message: '' });
+//   const update = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+//   const submit = (e) => {
+//     e.preventDefault();
+//     const text = `Wedding RSVP%0AName: ${encodeURIComponent(form.name)}%0AAttendance: ${encodeURIComponent(form.attendance)}%0AGuests: ${form.guests}%0AMessage: ${encodeURIComponent(form.message)}`;
+//     // Replace this number with the RSVP contact number before publishing.
+//     window.open(`https://wa.me/919447503279?text=${text}`, '_blank', 'noopener,noreferrer');
+//     setSubmitted(true);
+//   };
+//   return <div className="modal-backdrop" onClick={onClose}>
+//     <motion.div className="rsvp-modal" initial={{ opacity: 0, y: 18, scale: .98 }} animate={{ opacity: 1, y: 0, scale: 1 }}
+//       onClick={(e) => e.stopPropagation()}>
+//       <button className="modal-close" onClick={onClose} aria-label="Close RSVP"><X size={19} /></button>
+//       {submitted ? <><Heart className="modal-heart" /><h2>Thank you!</h2><p>Your RSVP message has been prepared in WhatsApp.</p><button className="gold-button" onClick={onClose}>Close</button></> :
+//         <><p className="eyebrow">WE WOULD LOVE TO HEAR FROM YOU</p><h2>Kindly RSVP</h2>
+//           <form onSubmit={submit}>
+//             <label>Your name<input name="name" value={form.name} onChange={update} required placeholder="Full name" /></label>
+//             <label>Response<select name="attendance" value={form.attendance} onChange={update}><option>Joyfully accepts</option><option>Regretfully declines</option></select></label>
+//             <label>Number of guests<select name="guests" value={form.guests} onChange={update}><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></label>
+//             <label>Message (optional)<textarea name="message" value={form.message} onChange={update} rows="3" placeholder="Send your wishes..." /></label>
+//             <button className="gold-button" type="submit">Send RSVP <ArrowRight size={15} /></button>
+//           </form>
+//         </>}
+//     </motion.div>
+//   </div>;
+// }
 
 const cards = [
   { icon: BookOpen, title: 'THE FAMILIES', description: 'With the blessings of our families, we invite you to share our joy.', target: '#families', image: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=85' },
@@ -90,7 +90,7 @@ const cards = [
 ];
 
 function App() {
-  const [showRSVP, setShowRSVP] = useState(false);
+  // const [showRSVP, setShowRSVP] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [musicNeedsInteraction, setMusicNeedsInteraction] = useState(false);
@@ -100,7 +100,7 @@ function App() {
   const { play: playFlipSound } = useSound('ui/copy');
   const { play: playPopupSound } = useSound('notification/popup');
 
-  const navItems = [['Our Story', '#story'], ['Details', '#details'], ['Reception', '#reception'], ['RSVP', '#rsvp'], ['Schedule', '#schedule'], ['Gallery', '#gallery']];
+  const navItems = [['Our Story', '#story'], ['Details', '#details'], ['Reception', '#reception'],  ['Schedule', '#schedule'], ['Gallery', '#gallery']];
   const scrollTo = (id) => {
     setMenuOpen(false);
     document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' });
@@ -271,7 +271,7 @@ function App() {
       <div className="couple-summary">
         <p className="script-name">Alfebina &amp; Ameer</p>
         <p>10 December 2026 <span>•</span> 1 Rajab, 1448 AH</p>
-        <button className="gold-button" onClick={openRSVP}>RSVP NOW <ArrowRight size={14} /></button>
+        {/* <button className="gold-button" onClick={openRSVP}>RSVP NOW <ArrowRight size={14} /></button> */}
       </div>
 
     </section>
@@ -409,7 +409,7 @@ function App() {
 
     </section>
 
-    {showRSVP && <RSVPModal onClose={() => setShowRSVP(false)} />}
+    {/* {showRSVP && <RSVPModal onClose={() => setShowRSVP(false)} />} */}
   </main>;
 }
 

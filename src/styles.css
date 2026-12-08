@@ -635,3 +635,122 @@ footer p { margin: 0; text-align: center; } footer button { font-size: 11px; }
     padding: 9px 12px;
   }
 }
+
+
+/* ========================================
+   INTERACTIVE WEDDING GALLERY
+======================================== */
+
+.wedding-gallery-section {
+  position: relative;
+  padding: 100px 0 70px;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    #171512 0%,
+    #211c16 50%,
+    #171512 100%
+  );
+  color: #f8f0df;
+}
+
+.gallery-heading {
+  text-align: center;
+  padding: 0 24px;
+  margin-bottom: 35px;
+}
+
+.gallery-heading .eyebrow {
+  color: #c9a96e;
+  letter-spacing: 4px;
+  font-size: 10px;
+  margin-bottom: 18px;
+}
+
+.gallery-heading h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(34px, 5vw, 58px);
+  font-weight: 400;
+  letter-spacing: -1px;
+  margin: 0 0 18px;
+  color: #f7ecd7;
+}
+
+.gallery-subtitle {
+  color: #c7bda9;
+  font-size: 14px;
+  line-height: 1.8;
+  letter-spacing: 0.4px;
+  margin: 0 auto;
+  max-width: 500px;
+}
+
+.gallery-heading .details-rule {
+  width: 65px;
+  height: 1px;
+  background: #c9a96e;
+  margin: 28px auto 0;
+}
+
+.circular-gallery-container {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  overflow: hidden;
+}
+
+.circular-gallery-container canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.gallery-footer {
+  text-align: center;
+  color: #c9a96e;
+  font-size: 9px;
+  letter-spacing: 3px;
+  margin: 25px 15px 0;
+  opacity: 0.85;
+}
+
+/* Tablet */
+
+@media (max-width: 768px) {
+  .wedding-gallery-section {
+    padding: 75px 0 50px;
+  }
+
+  .gallery-heading {
+    margin-bottom: 20px;
+  }
+
+  .circular-gallery-container {
+    height: 460px;
+  }
+
+  .gallery-subtitle {
+    font-size: 13px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+  .wedding-gallery-section {
+    padding: 60px 0 40px;
+  }
+
+  .gallery-heading h2 {
+    font-size: 35px;
+  }
+
+  .circular-gallery-container {
+    height: 380px;
+  }
+
+  .gallery-footer {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+}

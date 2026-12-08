@@ -1,10 +1,29 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
+import CircularGallery from './CircularGallery';
 import { useSound } from 'react-sounds';
 import heroInvitation from './assests/bg1.png';
 import eventFlower from './assests/f1.jpg';
 import cherryBlossom from './assests/f2.jpg';
 import backgroundMusic from './assests/a1.mp3';
+import memoryOne from './assests/WhatsApp Image 2026-12-08 at 9.50.42 AM.jpeg';
+import memoryTwo from './assests/WhatsApp Image 2026-12-08 at 9.50.42 AM (1).jpeg';
+import memoryThree from './assests/WhatsApp Image 2026-12-08 at 9.50.43 AM.jpeg';
+import memoryFour from './assests/WhatsApp Image 2026-12-08 at 9.50.43 AM (1).jpeg';
+import memoryFive from './assests/WhatsApp Image 2026-12-08 at 9.50.44 AM.jpeg';
+import memorySix from './assests/WhatsApp Image 2026-12-08 at 9.50.44 AM (1).jpeg';
+import memorySeven from './assests/WhatsApp Image 2026-12-08 at 9.50.44 AM (2).jpeg';
+import memoryEight from './assests/WhatsApp Image 2026-12-08 at 9.50.45 AM (1).jpeg';
+import memoryNine from './assests/WhatsApp Image 2026-12-08 at 9.50.45 AM.jpeg';
+import memoryTen from './assests/WhatsApp Image 2026-12-08 at 9.50.46 AM (1).jpeg';
+import memoryEleven from './assests/WhatsApp Image 2026-12-08 at 9.50.46 AM (2).jpeg';
+import memoryTwelve from './assests/WhatsApp Image 2026-12-08 at 9.50.46 AM.jpeg';
+import memoryThirteen from './assests/WhatsApp Image 2026-12-08 at 9.50.47 AM (1).jpeg';
+import memoryFourteen from './assests/WhatsApp Image 2026-12-08 at 9.50.47 AM.jpeg';
+import memoryFifteen from './assests/WhatsApp Image 2026-12-08 at 9.50.48 AM (1).jpeg';
+import memorySixteen from './assests/WhatsApp Image 2026-12-08 at 9.50.48 AM (2).jpeg';
+import memorySeventeen from './assests/WhatsApp Image 2026-12-08 at 9.50.48 AM.jpeg';
+import memoryEighteen from './assests/WhatsApp Image 2026-12-08 at 9.50.49 AM.jpeg';
 import {
   BookOpen,
   CalendarDays,
@@ -100,7 +119,7 @@ function App() {
   const { play: playFlipSound } = useSound('ui/copy');
   const { play: playPopupSound } = useSound('notification/popup');
 
-  const navItems = [['Our Story', '#story'], ['Details', '#details'], ['Reception', '#reception'],  ['Schedule', '#schedule'], ['Gallery', '#gallery']];
+  const navItems = [['Our Story', '#story'], ['Details', '#details'], ['Reception', '#reception'], ['Schedule', '#schedule'], ['Gallery', '#gallery']];
   const scrollTo = (id) => {
     setMenuOpen(false);
     document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' });
@@ -254,12 +273,14 @@ function App() {
       <img className="hero-invitation" src={heroInvitation} alt="Elegant ivory and gold wedding invitation artwork" />
     </section>
 
-      {/* <section className="feature-strip" aria-label="Invitation features">
+    {/* <section className="feature-strip" aria-label="Invitation features">
         <div><span className="feature-icon"><Pencil /></span><p><b>ELEGANT INVITATION</b><small>Thoughtfully made<br />for our special day</small></p></div>
         <div><span className="feature-icon"><MonitorSmartphone /></span><p><b>MOBILE + DESKTOP</b><small>Looks beautiful on<br />every device</small></p></div>
         <div><span className="feature-icon"><Heart /></span><p><b>SHARE THE JOY</b><small>Celebrate this day<br />with our families</small></p></div>
         <div><span className="feature-icon"><CloudDownload /></span><p><b>ALL THE DETAILS</b><small>Event, venue and<br />Nikah information</small></p></div>
       </section> */}
+
+      
 
     <section className="countdown-section" id="details">
       <div className="countdown-block">
@@ -276,15 +297,10 @@ function App() {
 
     </section>
 
-    <section className="cards-section" id="gallery">
-      <div className="info-cards">
-        {cards.map(({ icon: Icon, title, description, target, image }) => <button className="info-card" key={title} onClick={() => target === '#rsvp' ? openRSVP() : scrollTo(target)}>
-          <img src={image} alt="" loading="lazy" />
-          <span className="card-icon"><Icon size={21} /></span>
-          <div className="card-copy"><h3>{title}</h3><p>{description}</p><span className="card-arrow">⟶</span></div>
-        </button>)}
-      </div>
-    </section>
+ 
+
+    {/* INTERACTIVE 3D WEDDING GALLERY */}
+
 
     <section className="families-section" id="families">
       <p className="eyebrow">WITH THE BLESSINGS OF OUR FAMILIES</p>
@@ -295,7 +311,7 @@ function App() {
             <br />Pathanapuram</p>
           <p className="family-small">Granddaughter of</p>
           <p> P. Muhammed Hussain Sahib<br />&amp; Mrs. (Late) Subaida Beegam</p>
-           <p>Mr. M. Shahul Hameed Rawther<br />&amp;Mrs. Aysha Beevi N</p>
+          <p>Mr. M. Shahul Hameed Rawther<br />&amp;Mrs. Aysha Beevi N</p>
 
         </div>
         <div className="family-divider">❧</div>
@@ -409,7 +425,59 @@ function App() {
 
     </section>
 
-    {/* {showRSVP && <RSVPModal onClose={() => setShowRSVP(false)} />} */}
+    <section className="wedding-gallery-section" id="gallery">
+      <div className="gallery-heading">
+        <p className="eyebrow" style={{ fontSize: "18px", letterSpacing: "4px", fontWeight: 600 }}>
+          OUR BEAUTIFUL MOMENTS
+        </p>
+
+        <p
+          className="gallery-subtitle"
+          style={{ fontSize: "22px", lineHeight: 1.8, fontWeight: 400, maxWidth: "700px", margin: "20px auto 0" }}
+        >
+          A glimpse into the love, joy, and moments we cherish.
+        </p>
+        <div className="details-rule" />
+      </div>
+
+      <div className="circular-gallery-container">
+        <CircularGallery
+          items={[
+            { image: memoryOne, text: 'Pure Love' },
+            { image: memoryTwo, text: 'Forever Us' },
+            { image: memoryThree, text: 'Sweet Moments' },
+            { image: memoryFour, text: 'Our Day' },
+            { image: memoryFive, text: 'Soulmates Forever' },
+            { image: memorySix, text: 'Endless Love' },
+            { image: memorySeven, text: 'Golden Memories' },
+            { image: memoryEight, text: 'Just Married' },
+            { image: memoryNine, text: 'Perfect Together' },
+            { image: memoryTen, text: 'Beautiful Beginnings' },
+            { image: memoryEleven, text: 'True Love' },
+            { image: memoryTwelve, text: 'My Always' },
+            { image: memoryThirteen, text: 'Sweet Embrace' },
+            { image: memoryFourteen, text: 'Forever Yours' },
+            { image: memoryFifteen, text: 'Pure Bliss' },
+            { image: memorySixteen, text: 'Dream Couple' },
+            { image: memorySeventeen, text: 'Golden Hearts' },
+            { image: memoryEighteen, text: 'Eternal Bond' },
+          ]}
+          bend={4.5}
+          textColor="#ffffff"
+          borderRadius={0.05}
+          scrollEase={0.05}
+          onItemClick={(item, index) => {
+            console.log('Selected memory:', item.text, index);
+          }}
+        />
+      </div>
+
+      {/* <p  className="gallery-footer">
+        ✦ &nbsp; SCROLL TO EXPLORE OUR MEMORIES &nbsp; ✦
+      </p> */}
+
+    </section>
+
   </main>;
 }
 
